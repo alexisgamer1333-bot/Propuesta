@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para alguien especial</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #ffe4e1;
+            overflow: hidden;
+            touch-action: none; /* Evita zoom accidental al intentar tocar el botón */
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            width: 80%;
+            max-width: 300px;
+        }
+        .gif-container img {
+            width: 150px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        h1 { color: #d63384; font-size: 1.4rem; margin-bottom: 25px; }
+        
+        .buttons-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            height: 50px;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.1s;
+        }
+
+        #btn-si { background-color: #ff4d6d; color: white; z-index: 1; }
+        #btn-no { background-color: #adb5bd; color: white; z-index: 2; }
+        
+        #mensaje-final { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="card">
+        <div class="gif-container">
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHM3N3RqcWpueXFia3BpaG9ueGZ3eHh4eXh4eXh4eXh4eXh4ZSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="Capa">
+        </div>
+        
+        <div id="pregunta">
+            <h1>¿Queres Ser Mi Novia? ❤️</h1>
+            <div class="buttons-wrapper">
+                <button id="btn-si">¡Sí!</button>
+                <button id="btn-no">No</button>
+            </div>
+        </div>
+
+        <div id="mensaje-final">
+            <h2>¡Sabía que dirías que sí! 🥰</h2>
+            <p>¡Eres la mejor persona del mundo!</p>
+        </div>
+    </div>
+
+    <script>
+        const btnNo = document.getElementById('btn-no');
+        const btnSi = document.getElementById('btn-si');
+        const pregunta = document.getElementById('pregunta');
+        const mensajeFinal = document.getElementById('mensaje-final');
+
+        function escapar() {
+            // Genera posiciones aleatorias basadas en el tamaño de la pantalla
+            const x = Math.random() * (window.innerWidth - btnNo.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btnNo.offsetHeight);
+            
+            btnNo.style.position = 'fixed'; // Se despega del lugar original
+            btnNo.style.left = x + 'px';
+            btnNo.style.top = y + 'px';
+        }
+
+        // Se escapa si pasan el mouse o si lo tocan en celular
+        btnNo.addEventListener('mouseenter', escapar);
+        btnNo.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            escapar();
+        });
+
+        // Al darle al sí
+        btnSi.addEventListener('click', () => {
+            pregunta.style.display = 'none';
+            mensajeFinal.style.display = 'block';
+            
+            // Pon tu número aquí (con código de país, sin el +)
+            const miNumero = "50433186044"; 
+            const url = `https://api.whatsapp.com/send?phone=${miNumero}&text=¡Acepto!%20Dije%20que%20SÍ%20en%20la%20página%20❤️`;
+            
+            setTimeout(() => {
+                window.location.href = url;
+            }, 1200);
+        });
+    </script>
+</body>
+</html>
